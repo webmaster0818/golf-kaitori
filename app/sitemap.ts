@@ -14,6 +14,9 @@ const paths = [
   "/souba/ping/",
   "/souba/xxio/",
   "/souba/bridgestone/",
+  "/souba/driver/",
+  "/souba/iron/",
+  "/souba/putter/",
   "/club-guide/",
   "/hikaku/",
   "/guide/",
@@ -22,6 +25,7 @@ const paths = [
   "/guide/head-lefty-ladies/",
   "/guide/set-bag-ball/",
   "/guide/find-model/",
+  "/guide/shitadori/",
   "/reviews/",
   "/reviews/golf-partner/",
   "/reviews/golf-do/",
@@ -33,6 +37,7 @@ const paths = [
   "/reviews/golf-ace/",
   "/reviews/2ndstreet/",
   "/reviews/hardoff/",
+  "/reviews/stst/",
   "/about/",
   "/contact/",
   "/privacy/",
@@ -45,8 +50,10 @@ const paths = [
 function sourcesFor(p: string): string[] {
   if (p === "/") return ["app/page.tsx"];
   if (p === "/souba/") return ["app/souba/page.tsx", "app/lib/souba.ts"];
+  if (["/souba/driver/", "/souba/iron/", "/souba/putter/"].includes(p)) return [`app${p}`, "app/lib/typeSouba.ts"];
   if (p.startsWith("/souba/")) return ["app/souba/[slug]", "app/lib/souba.ts"];
   if (p === "/reviews/") return ["app/reviews/page.tsx", "app/lib/reviews.ts"];
+  if (p === "/reviews/stst/") return ["app/reviews/stst"];
   if (p.startsWith("/reviews/")) return ["app/reviews/[slug]", "app/lib/reviews.ts"];
   if (p === "/guide/") return ["app/guide/page.tsx"];
   if (p.startsWith("/guide/")) return [`app${p}`, "app/lib/reviews.ts"];

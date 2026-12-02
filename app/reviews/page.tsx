@@ -226,6 +226,14 @@ export default function ReviewsPage() {
             </a>
           ))}
         </div>
+        <h2 className="serif rule-green mt-12 text-2xl text-ink">ゴルフウェア専門の買取サービス</h2>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/reviews/stst/" className="card-club p-6 block">
+            <h3 className="serif text-lg text-ink">ストスト（STST）</h3>
+            <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-soft">株式会社一条 ／ 宅配</p>
+            <p className="mt-3 text-[0.8rem] text-muted">ウェア・シューズ・ヘッドカバー・キャディバッグなど。上の10社の比較表には含めていません。</p>
+          </a>
+        </div>
         <div className="notice-info mt-10 max-w-3xl p-6">
           <p className="font-bold text-ink mb-1">総合店と専門業者は「役割」が違います</p>
           <p className="text-sm leading-relaxed text-ink-soft">

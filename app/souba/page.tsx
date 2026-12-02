@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "../lib/site";
 import { SOUBA } from "../lib/souba";
+import { TYPE_LINKS } from "../lib/links";
 import Breadcrumbs from "../components/Breadcrumbs";
 
 export const metadata: Metadata = {
@@ -104,6 +105,22 @@ export default function SoubaPage() {
               をご覧ください。
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* 種類別 */}
+      <section className="mx-auto max-w-6xl px-5 pt-14 md:pt-16">
+        <h2 className="serif rule-green text-2xl text-ink">種類別の買取相場（2026年12月3日取得）</h2>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          ドライバー・アイアン・パターについて、メーカーを横断して落札価格を比べられる一覧です。
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {TYPE_LINKS.map((t) => (
+            <a key={t.href} href={t.href} className="card-club p-6 block">
+              <h3 className="serif text-lg text-ink">{t.label}</h3>
+              <p className="mt-2 text-xs text-ink-soft">{t.note}</p>
+            </a>
+          ))}
         </div>
       </section>
 

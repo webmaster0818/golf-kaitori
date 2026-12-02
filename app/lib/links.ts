@@ -8,6 +8,13 @@ export const GUIDE_LINKS = [
   { href: "/guide/head-lefty-ladies/", label: "ヘッド単体・レフティ・レディースは売れる？", note: "パーツ・左用・レディースの扱い" },
   { href: "/guide/set-bag-ball/", label: "クラブセット・キャディバッグ・ボールは売れる？", note: "番手条件・バッグの同送・対象外の小物" },
   { href: "/guide/find-model/", label: "モデル名・年式の調べ方", note: "刻印の見方とメーカー別の世代" },
+  { href: "/guide/shitadori/", label: "ゴルフクラブの下取りと買取の違い", note: "受け取り方・使い道・店舗別の公式条件" },
+];
+
+export const TYPE_LINKS = [
+  { href: "/souba/driver/", label: "ドライバーの買取相場", note: "11ブランドの落札価格とモデル別の平均" },
+  { href: "/souba/iron/", label: "アイアンの買取相場", note: "10ブランドの落札価格と本数の条件" },
+  { href: "/souba/putter/", label: "パターの買取相場", note: "7ブランドの落札価格と限定品の見方" },
 ];
 
 export const SOUBA_LINKS = SOUBA.map((m) => ({
