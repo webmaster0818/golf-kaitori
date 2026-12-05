@@ -223,6 +223,7 @@ export default function GuidePage() {
               { href: "/guide/set-bag-ball/", tag: "SETS", title: "セット・キャディバッグ・ボール", body: "番手条件、バッグの同送、対象外になりやすい小物。" },
               { href: "/guide/find-model/", tag: "IDENTIFY", title: "モデル名・年式の調べ方", body: "刻印・シャフトバンドの見方と、メーカー別の世代の目安。" },
               { href: "/guide/shitadori/", tag: "TRADE-IN", title: "ゴルフクラブの下取りと買取の違い", body: "受け取り方と使い道の違い、店舗が公式に示す下取りの条件。" },
+              { href: "/guide/shobun/", tag: "DISPOSAL", title: "ゴルフクラブ・ゴルフバッグの処分方法", body: "自治体の粗大ごみの出し方と、値が付かないときの業者の引取り。" },
               { href: "/reviews/", tag: "REVIEWS", title: "買取業者の検証レビュー（10社）", body: "買取方法・費用・取扱・古物商許可を公式サイトで一次確認。" },
             ].map((g) => (
               <a key={g.href} href={g.href} className="card-club p-6 block">

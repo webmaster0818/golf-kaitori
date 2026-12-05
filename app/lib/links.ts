@@ -9,6 +9,7 @@ export const GUIDE_LINKS = [
   { href: "/guide/set-bag-ball/", label: "クラブセット・キャディバッグ・ボールは売れる？", note: "番手条件・バッグの同送・対象外の小物" },
   { href: "/guide/find-model/", label: "モデル名・年式の調べ方", note: "刻印の見方とメーカー別の世代" },
   { href: "/guide/shitadori/", label: "ゴルフクラブの下取りと買取の違い", note: "受け取り方・使い道・店舗別の公式条件" },
+  { href: "/guide/shobun/", label: "ゴルフクラブ・ゴルフバッグの処分方法", note: "自治体の粗大ごみと業者の引取り" },
 ];
 
 export const TYPE_LINKS = [

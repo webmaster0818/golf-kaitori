@@ -26,6 +26,7 @@ const paths = [
   "/guide/set-bag-ball/",
   "/guide/find-model/",
   "/guide/shitadori/",
+  "/guide/shobun/",
   "/reviews/",
   "/reviews/golf-partner/",
   "/reviews/golf-do/",
