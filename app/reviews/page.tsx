@@ -4,6 +4,7 @@ import { REVIEWS, SILO_LABELS, type SiloKey } from "../lib/reviews";
 import { HIKAKAKU, HIKAKAKU_CHECKED_AT } from "../lib/hikakaku";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
+import { TYPE_LINKS } from "../lib/links";
 
 export const metadata: Metadata = {
   title: "ゴルフクラブ買取はどこがいい？10社を比較｜買取方法・手数料・店舗数を公式情報で検証",
@@ -233,6 +234,18 @@ export default function ReviewsPage() {
             <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-soft">株式会社一条 ／ 宅配</p>
             <p className="mt-3 text-[0.8rem] text-muted">ウェア・シューズ・ヘッドカバー・キャディバッグなど。上の10社の比較表には含めていません。</p>
           </a>
+        </div>
+        <h2 className="serif rule-green mt-12 text-2xl text-ink">クラブの種類から買取相場を見る</h2>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          業者を比べる前に、売りたいクラブの落札価格の目安を種類ごとに確認できます（公開オークションの落札データを当サイトで集計したもので、各社の買取価格ではありません）。
+        </p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {TYPE_LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="card-club p-6 block">
+              <h3 className="serif text-lg text-ink">{l.label}</h3>
+              <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-soft">{l.note}</p>
+            </a>
+          ))}
         </div>
         <div className="notice-info mt-10 max-w-3xl p-6">
           <p className="font-bold text-ink mb-1">総合店と専門業者は「役割」が違います</p>
