@@ -21,6 +21,7 @@ export type Review = {
   checkBefore: string; // 査定前に確認しておきたい点(事実ベース)
   confirmedAt: string; // 確認日
   affiliateUrl: string | null; // 計測リンク(受領まで null = CTA非描画)
+  affiliateHtml?: string; // ASP提供の計測リンク(href・img・パラメータは改変しない。そのまま出力)
   feesShort?: string; // 比較表用の短い要約（fees の公式記載から。新しい事実は足さない）
   storesShort?: string; // 比較表用の短い要約（storesNote の公式記載から）
   quickAnswer?: string[]; // ページ冒頭の要点（公式確認済みの記載のみ。新しい事実は足さない）
@@ -234,6 +235,8 @@ export const REVIEWS: Review[] = [
     checkBefore: "ヘッドの凹み・内部剥離の異音・シャフトの亀裂・著しいサビ・修理不能品・偽造品は不可です。ボール・グローブ・シューズなどのアクセサリ類は対象外です。純正以外のグリップについては「原則として純正グリップ以外でも買取価格に影響はありません」と公式FAQにあります。",
     confirmedAt: "2026年12月3日",
     affiliateUrl: null,
+    affiliateHtml:
+      `<a href="https://px.a8.net/svt/ejp?a8mat=4BIQI9+FUZLJU+2D8M+60OXE" rel="nofollow">あなたのゴルフクラブはいまいくら？</a> <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIQI9+FUZLJU+2D8M+60OXE" alt="">`,
   },
   {
     slug: "2ndstreet",

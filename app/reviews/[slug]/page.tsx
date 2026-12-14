@@ -319,6 +319,20 @@ export default async function ReviewDetailPage({
             ゴルフクラブは型番・年式・シャフト・状態で価値が決まり、専門店と総合店では評価の観点が異なります。実売相場で物差しを持ち、2〜3社の相見積もりで比べてから売り先を決めるのが基本です。
           </p>
         </div>
+        {r.affiliateHtml && (
+          <div className="mt-8 max-w-3xl rounded-lg border border-line bg-cream p-6">
+            <p className="text-[0.78rem] font-bold text-ink-soft mb-2">PR</p>
+            <p className="text-[0.9rem] leading-relaxed text-ink mb-4">
+              {r.name}の買取は公式サイトから申し込めます。このページに載せた買取方法・手数料・買取条件は、
+              当サイトが公式サイトで確認した{r.confirmedAt}時点の内容です。条件やキャンペーンは変わりますので、
+              申し込みの前に公式サイトで最新の内容をご確認ください。
+            </p>
+            <div
+              className="text-[0.95rem] font-bold [&_a]:text-green [&_a]:underline"
+              dangerouslySetInnerHTML={{ __html: r.affiliateHtml }}
+            />
+          </div>
+        )}
         {r.affiliateUrl && (
           <div className="mt-8">
             <a href={r.affiliateUrl} rel="sponsored nofollow noopener" target="_blank" className="btn-green text-sm">
