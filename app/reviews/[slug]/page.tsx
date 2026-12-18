@@ -134,6 +134,21 @@ export default async function ReviewDetailPage({
         </p>
       </section>
 
+      {r.notAccepted && (
+        <section id="not-accepted" className="mx-auto max-w-6xl px-5 pb-12 md:pb-14">
+          <h2 className="serif rule-green text-2xl text-ink">{r.name}で買取できない・受け付けられないケース</h2>
+          <p className="mt-5 max-w-3xl text-[0.92rem] leading-relaxed text-ink-soft">
+            公式の案内に書かれている内容だけをまとめました。オンラインで受け付けられない場合でも、店舗では査定できることがあります。
+          </p>
+          <ul className="mt-5 max-w-3xl space-y-3">
+            {r.notAccepted.map((x) => (
+              <li key={x} className="text-[0.92rem] leading-relaxed text-ink-soft">・{x}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs text-muted">出典: {r.name}公式サイト（当サイト確認日 {r.confirmedAt}）</p>
+        </section>
+      )}
+
       {/* 基本情報 */}
       <section className="border-y border-line bg-cream-deep">
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
