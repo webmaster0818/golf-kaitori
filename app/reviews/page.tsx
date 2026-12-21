@@ -69,8 +69,25 @@ export default function ReviewsPage() {
         </div>
       </section>
 
+      {/* 結論（2026-12-21 成長ルーチン：「売るならどこがいい」10〜11位の受け皿・表と同じデータから描画） */}
+      <section className="mx-auto max-w-6xl px-5 pt-10">
+        <div className="card-club p-6 md:p-7">
+          <p className="eyebrow mb-2">ANSWER</p>
+          <h2 className="serif text-xl text-ink">ゴルフクラブを売るならどこがいい？ — 売り方で候補が決まります</h2>
+          <ul className="mt-4 space-y-2 text-[0.9rem] leading-relaxed text-ink-soft">
+            <li>・<span className="font-bold text-ink">宅配で売る</span>：公式に宅配買取の記載がある{REVIEWS.filter((r) => r.methods.includes("宅配")).length}社から選ぶ（{REVIEWS.filter((r) => r.methods.includes("宅配")).map((r) => r.name).join("・")}）{REVIEWS.some((r) => r.methods.includes("宅配") && r.deliveryPaused) ? "。受付を一時停止している社があるため一覧の注記を確認" : ""}</li>
+            <li>・<span className="font-bold text-ink">店舗に持ち込む</span>：店頭買取の記載がある{REVIEWS.filter((r) => r.methods.includes("店頭")).length}社のうち、近くに店舗がある社を選ぶ</li>
+            <li>・<span className="font-bold text-ink">クラブ以外もまとめて売る</span>：総合店（セカンドストリート・ハードオフ）</li>
+            <li>・どの社が高いかは品物と時期で変わるため、候補を2〜3社に絞って同じ品物の査定額を比べる</li>
+          </ul>
+          <p className="mt-4 text-[0.82rem] text-muted">
+            各社の買取方法・費用・店舗網は下の<a href="#hayami" className="font-bold text-green underline">早見表</a>と<a href="#urikata" className="font-bold text-green underline">売り方別の絞り込み</a>で、公式サイトの確認日つきで比べられます。
+          </p>
+        </div>
+      </section>
+
       {/* 一覧表 */}
-      <section className="mx-auto max-w-6xl px-5 py-12 md:py-14">
+      <section id="hayami" className="mx-auto max-w-6xl px-5 py-12 md:py-14">
         <h2 className="serif rule-green text-2xl text-ink">ジャンル別の明記状況 — 早見表（{REVIEWS.length}社）</h2>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
           ○＝公式サイトに買取対象として明記あり／—＝確認日時点で明記を確認できず（買取不可の意味ではありません）。各社の詳細・確認日は個別ページをご覧ください。
@@ -114,7 +131,7 @@ export default function ReviewsPage() {
       </section>
 
       {/* 目的別 */}
-      <section className="mx-auto max-w-6xl px-5 pb-12 md:pb-14">
+      <section id="urikata" className="mx-auto max-w-6xl px-5 pb-12 md:pb-14">
         <h2 className="serif rule-green text-2xl text-ink">売り方別：どこに売るかの絞り込み方</h2>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
           上の表を、売り方ごとに並べ替えたものです。どの業者が高く買い取るかは品物と時期で変わるため、ここでは「公式に書かれている買取方法と費用」だけで候補を絞ります。候補が決まったら、2〜3社で同じ品物の査定額を比べてください。
