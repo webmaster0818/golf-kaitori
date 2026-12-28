@@ -149,6 +149,41 @@ export default async function ReviewDetailPage({
         </section>
       )}
 
+      {r.storeCompare && (
+        <section id="store-compare" className="mx-auto max-w-6xl px-5 pb-12 md:pb-14">
+          <h2 className="serif rule-green text-2xl text-ink">{r.storeCompare.title}</h2>
+          <p className="mt-5 max-w-3xl text-[0.92rem] leading-relaxed text-ink-soft">{r.storeCompare.lead}</p>
+          <div className="mt-6 overflow-x-auto">
+            <table className="table-spec min-w-[760px]">
+              <thead>
+                <tr>
+                  <th className="w-36 text-left">項目</th>
+                  {r.storeCompare.columns.map((col) => (
+                    <th key={col.label} className="text-left">
+                      {col.href ? <a href={col.href} className="underline">{col.label}</a> : col.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {r.storeCompare.rows.map((row) => (
+                  <tr key={row.label}>
+                    <th className="text-left">{row.label}</th>
+                    {row.cells.map((cell, i) => (
+                      <td key={r.storeCompare!.columns[i].label}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-xs text-muted">
+            出典: 各社の公式サイト（当サイト確認日 {r.storeCompare.columns.map((col) => `${col.label}=${col.checkedAt}`).join("／")}）
+          </p>
+          <p className="mt-3 max-w-3xl text-[0.85rem] leading-relaxed text-ink-soft">{r.storeCompare.note}</p>
+        </section>
+      )}
+
       {/* 基本情報 */}
       <section className="border-y border-line bg-cream-deep">
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
