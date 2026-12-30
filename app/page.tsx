@@ -77,22 +77,22 @@ export default function HomePage() {
 
       {/* 実売相場DB */}
       <section className="mx-auto max-w-6xl px-5 pb-14">
-        <h2 className="serif rule-green text-2xl text-ink">メーカー別の実売相場データ（{SOUBA.length}メーカー・型番別{SOUBA.reduce((n, m) => n + (m.models?.length ?? 0), 0)}件）</h2>
+        <h2 className="serif rule-green text-2xl text-ink">ゴルフクラブの買取相場をメーカー別に調べる（{SOUBA.length}メーカー・型番別{SOUBA.reduce((n, m) => n + (m.models?.length ?? 0), 0)}件）</h2>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
-          オークションで実際に売買が成立した価格を、カテゴリ別・型番別に落札件数・平均・単品最高値で公開しています。裏付けのない「参考買取価格」は掲載しません。
+          オークションで実際に売買が成立した価格を、カテゴリ別・型番別に落札件数・平均・単品最高値で公開しています。裏付けのない「参考買取価格」は掲載しません。買取店の査定額は、業者の利益や販売コストが差し引かれるため、落札価格より低くなるのが一般的です。
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SOUBA.map((m) => (
             <a key={m.slug} href={`/souba/${m.slug}/`} className="card-club p-5 block">
               <span className="club-tag mb-3">{m.en}</span>
-              <h3 className="serif text-lg text-ink">{m.name}の実売相場データ</h3>
+              <h3 className="serif text-lg text-ink">{m.name}の買取相場（実売データ）</h3>
               <p className="mt-2 text-xs text-ink-soft">
                 カテゴリ{m.rows.length}件{m.models ? `・型番${m.models.length}件` : ""}（取得日 {m.modelsFetchedAt ?? m.fetchedAt}）
               </p>
             </a>
           ))}
         </div>
-        <a href="/souba/" className="mt-5 inline-block text-sm font-bold text-green">実売相場データの計測方法を見る →</a>
+        <a href="/souba/" className="mt-5 inline-block text-sm font-bold text-green">ゴルフクラブの買取相場の一覧と計測方法を見る →</a>
       </section>
 
       {/* 業者レビュー */}
